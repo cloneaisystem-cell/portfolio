@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apps and games · Alexis</title>
+  <meta name="description" content="A working booking app and two playable games, all built with Claude Code. Complete web apps for small businesses, installable on a phone, shipped in days.">
+  <meta name="theme-color" content="#0E0E0D">
+  <link rel="preload" href="../assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230E0E0D'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%231FA855'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../css/site.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="../js/site.js"></script>
+  <style>
+    .game-pair { display: grid; gap: clamp(32px, 5vw, 72px); }
+    .game { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+    .game:nth-child(even) .game-frame { order: 2; }
+    .game-frame { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 8px; box-shadow: var(--shadow-1); width: 100%; }
+    .game-frame .media { margin-inline: auto; background: #000; }
+    .game-frame .ar-34 { max-width: 480px; }
+    .game-frame .ar-916 { max-width: 330px; }
+    .game-frame .ar-app { aspect-ratio: 390 / 844; max-width: 330px; border-radius: 28px; border: 6px solid #111; background: #fff; }
+    .game-frame .ar-app iframe { border-radius: 22px; }
+    .app-bullets { margin: 0; }
+    .game-play { display: grid; place-items: center; background: transparent; }
+    .game-frame .media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .game-play-label { position: absolute; left: 50%; bottom: 18px; translate: -50% 0; background: rgba(14,14,13,.82); color: #fff; font-size: .9rem; font-weight: 600; padding: 9px 16px; border-radius: 999px; white-space: nowrap; }
+    .game-play:focus-visible { outline: 3px solid var(--green); outline-offset: -3px; }
+    .game .media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    @media (max-width: 860px) { .game { grid-template-columns: 1fr; } .game:nth-child(even) .game-frame { order: 0; } }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <nav class="nav-bar" aria-label="Main">
+    <a class="nav-logo" href="../">Alexis</a>
+    <div class="nav-links" id="nav-links">
+      <a href="../ai-video-ads/">AI ads</a>
+      <a href="../ai-clone/">AI clone</a>
+      <a href="../automations/">Automations</a>
+      <a href="../video-editing/">Video editing</a>
+      <a href="../websites/">Websites</a>
+      <a href="../games-apps/">Apps and games</a>
+      <a href="../about/">About</a>
+    </div>
+    <a class="btn btn--hire" href="https://www.upwork.com/freelancers/similiealexis" target="_blank" rel="noopener"><span>Hire me<span class="long"> on Upwork</span></span> <svg class="i i--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="page-hero" data-theme="dark" aria-labelledby="page-title">
+    <div class="page-hero-3d" data-scene="phones" data-items="game-night-shift,app-booking,game-kiln-keeper"></div>
+    <div class="wrap">
+      <h1 class="display" id="page-title" data-reveal>Apps and games, <span class="serif">built in days.</span></h1>
+      <p class="lede" data-reveal>I build complete web apps for small businesses, and I can package them so they install on a phone like an app. Try a working booking app and two games right here.</p>
+      <div class="btn-row" data-reveal>
+        <a class="btn btn--hire btn--lg" href="https://www.upwork.com/freelancers/similiealexis" target="_blank" rel="noopener">Hire me on Upwork <svg class="i i--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a class="btn btn--ghost btn--lg" href="#play">Try them</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="play" aria-labelledby="play-title">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <h2 class="h2" id="play-title">Press play</h2>
+        <p class="lede">Each one runs in your browser. Use touch on a phone, keyboard on a desktop.</p>
+      </div>
+      <div class="game-pair">
+        <article class="game" data-reveal>
+          <div class="game-frame">
+            <div class="media ar-app" data-game>
+              <img src="../assets/posters/app-booking.jpg" alt="Screenshot of the Chair booking app showing day and time slots" width="390" height="844" loading="lazy">
+              <button class="embed game-play" type="button" data-play="../play/booking-app/" data-title="Chair booking app, interactive demo"><span class="disc"><svg class="i i--fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="game-play-label">Try the app</span></button>
+            </div>
+          </div>
+          <div class="stack game-copy">
+            <h3 class="h3">Chair, a booking app for a barber shop</h3>
+            <p>Clients pick a service, a barber, a day and a free time. The owner sees the day on one screen. Book a haircut, then switch to Owner and cancel it.</p>
+            <ul class="ticks app-bullets" role="list">
+              <li>Real bookings: taken times are locked, so no double-booking</li>
+              <li>An owner dashboard: schedule per barber, count, revenue, block a slot</li>
+              <li>Works on any phone, and can be added to the home screen</li>
+            </ul>
+            <p class="small muted">This is a demo build with made-up shop data. Everything stays in your browser.</p>
+            <div class="btn-row"><a class="btn btn--ghost btn--sm" href="../play/booking-app/" target="_blank" rel="noopener">Open full screen<span class="sr-only"> (Chair booking app, new tab)</span> <svg class="i i--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+          </div>
+        </article>
+        <article class="game" data-reveal>
+          <div class="game-frame">
+            <div class="media ar-34" data-game>
+              <img src="../assets/posters/game-night-shift.jpg" alt="Poster of Night Shift" width="720" height="960" loading="lazy">
+              <button class="embed game-play" type="button" data-play="../play/night-shift/" data-title="Night Shift, playable"><span class="disc"><svg class="i i--fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="game-play-label">Play Night Shift</span></button>
+            </div>
+          </div>
+          <div class="stack game-copy">
+            <h3 class="h3">Night Shift</h3>
+            <p>You are a night-shift baker. Catch the flour sacks, dodge the eggs. Built with Claude Code from plain-English prompts.</p>
+            <p class="small muted">Desktop: arrow keys, M to mute. Phone: touch.</p>
+            <div class="btn-row"><a class="btn btn--ghost btn--sm" href="../play/night-shift/" target="_blank" rel="noopener">Open full screen<span class="sr-only"> (Night Shift, new tab)</span> <svg class="i i--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+          </div>
+        </article>
+        <article class="game" data-reveal>
+          <div class="game-frame">
+            <div class="media ar-916" data-game>
+              <img src="../assets/posters/game-kiln-keeper.jpg" alt="Poster of Kiln Keeper" width="480" height="960" loading="lazy">
+              <button class="embed game-play" type="button" data-play="../play/kiln-keeper/" data-title="Kiln Keeper, playable"><span class="disc"><svg class="i i--fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="game-play-label">Play Kiln Keeper</span></button>
+            </div>
+          </div>
+          <div class="stack game-copy">
+            <h3 class="h3">Kiln Keeper</h3>
+            <p>Catch the gold embers in your cup and dodge the ash. Built with Claude Code from plain-English prompts.</p>
+            <p class="small muted">Desktop: arrow keys or A and D. Phone: hold the left or right half of the screen.</p>
+            <div class="btn-row"><a class="btn btn--ghost btn--sm" href="../play/kiln-keeper/" target="_blank" rel="noopener">Open full screen<span class="sr-only"> (Kiln Keeper, new tab)</span> <svg class="i i--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark" data-theme="dark" aria-labelledby="proof-title">
+    <div class="wrap split">
+      <div class="stack" data-reveal>
+        <h2 class="h2" id="proof-title">What this means for your project</h2>
+        <p class="lede">If a booking app and two games can be built and shipped this fast, a tool for your business can too.</p>
+        <ul class="ticks" role="list">
+          <li>Booking and appointment apps for your shop or studio</li>
+          <li>Calculators and quote estimators for your customers</li>
+          <li>Quizzes that recommend a product or a plan</li>
+          <li>Mini-apps and internal tools your team opens from a link</li>
+          <li>Interactive promos for a campaign</li>
+        </ul>
+      </div>
+      <div class="vgrid" style="--min:200px" data-stagger>
+        <figure data-silent class="vcard" data-preview data-title="Night Shift recording" data-reveal>
+          <div class="media ar-34"><video muted loop playsinline preload="none" poster="../assets/posters/game-night-shift.jpg" data-src="../assets/video/game-night-shift.mp4" width="810" height="1080" aria-label="Recording of Night Shift gameplay"></video></div>
+          <figcaption class="vcard-body"><span class="vcard-title">Night Shift, recorded</span></figcaption>
+        </figure>
+        <figure data-silent class="vcard" data-preview data-title="Kiln Keeper recording" data-reveal>
+          <div class="media ar-916"><video muted loop playsinline preload="none" poster="../assets/posters/game-kiln-keeper.jpg" data-src="../assets/video/game-kiln-keeper.mp4" width="640" height="1280" aria-label="Recording of Kiln Keeper gameplay"></video></div>
+          <figcaption class="vcard-body"><span class="vcard-title">Kiln Keeper, recorded</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="head" data-reveal><h2 class="h2" id="how-title">How an app gets built</h2><p class="lede">You describe it in plain words. I do the rest.</p></div>
+      <ol class="steps" role="list" data-stagger>
+        <li class="step" data-reveal><span class="step-n" aria-hidden="true"></span><h3 class="h3">You describe it</h3><p>What it does, who uses it, how it should feel. A few lines is enough.</p></li>
+        <li class="step" data-reveal><span class="step-n" aria-hidden="true"></span><h3 class="h3">You try a first version</h3><p>I send a link within days. You open it on your phone and tell me what to change.</p></li>
+        <li class="step" data-reveal><span class="step-n" aria-hidden="true"></span><h3 class="h3">It ships</h3><p>Ready to host anywhere or embed in your site.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--dark cta-band" data-theme="dark" aria-labelledby="cta-title">
+    <div class="cta-glow" aria-hidden="true"></div>
+    <div class="wrap" style="position:relative">
+      <h2 class="h2" id="cta-title" data-reveal>Got an app <span class="serif">in mind?</span></h2>
+      <p class="lede" data-reveal>Message me on Upwork with what it should do.</p>
+      <div class="btn-row" data-reveal><a class="btn btn--hire btn--lg" href="https://www.upwork.com/freelancers/similiealexis" target="_blank" rel="noopener">Hire me on Upwork <svg class="i i--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+    </div>
+  </section>
+
+  <div class="wrap"><a class="next" href="../about/"><span><span class="next-label">Next</span><br><span class="next-title">About me</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</main>
+
+<footer class="footer" data-theme="dark">
+  <div class="wrap">
+    <div class="footer-row">
+      <a class="nav-logo" href="../">Alexis</a>
+      <p class="footer-note">AI video, AI clones, automations and websites. Based in Romania, working worldwide.</p>
+      <a class="btn btn--hire" href="https://www.upwork.com/freelancers/similiealexis" target="_blank" rel="noopener">Hire me on Upwork <svg class="i i--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </div>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('[data-game] .game-play').forEach(function(b){
+  b.addEventListener('click',function(){
+    var m=b.closest('.media'),f=document.createElement('iframe');
+    f.src=b.dataset.play;f.title=b.dataset.title;f.allow='autoplay;fullscreen';
+    m.replaceChildren(f);f.focus();
+  });
+});
+</script>
+</body>
+</html>

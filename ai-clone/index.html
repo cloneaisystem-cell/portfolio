@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI clone · Alexis</title>
+  <meta name="description" content="Real me next to my AI clone, a long YouTube video the clone hosts, and how I build a clone of you.">
+  <meta name="theme-color" content="#0E0E0D">
+  <link rel="preload" href="../assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230E0E0D'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%231FA855'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../css/site.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="../js/site.js"></script>
+<style>
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);max-width:900px;margin-inline:auto}
+.pair-item{margin:0;background:var(--card);border-radius:var(--r-lg);padding:8px;box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(0,0,0,.04),0 12px 32px -12px rgba(0,0,0,.12)}
+.pair-item img,.pair-item video{display:block;width:100%;height:auto;border-radius:20px;aspect-ratio:3/4;object-fit:cover;outline:1px solid rgba(0,0,0,.1);outline-offset:-1px}
+.pair-item figcaption{display:flex;align-items:center;gap:10px;padding:12px 12px 8px;font-weight:600;text-wrap:balance}
+.steps--four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.maya{max-width:380px;width:100%;justify-self:center}
+@media (max-width:1000px){.steps--four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.page-hero{padding-top:380px}.page-hero::after{background:linear-gradient(0deg,rgba(14,14,13,.97) 0%,rgba(14,14,13,.88) 50%,rgba(14,14,13,0) 80%)}}
+@media (max-width:640px){.steps--four{grid-template-columns:1fr}.pair{gap:10px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <nav class="nav-bar" aria-label="Main">
+    <a class="nav-logo" href="../">Alexis</a>
+    <div class="nav-links" id="nav-links">
+      <a href="../ai-video-ads/">AI ads</a>
+      <a href="../ai-clone/">AI clone</a>
+      <a href="../automations/">Automations</a>
+      <a href="../video-editing/">Video editing</a>
+      <a href="../websites/">Websites</a>
+      <a href="../games-apps/">Apps and games</a>
+      <a href="../about/">About</a>
+    </div>
+    <a class="btn btn--hire" href="https://www.upwork.com/freelancers/similiealexis" target="_blank" rel="noopener"><span>Hire me<span class="long"> on Upwork</span></span> <svg class="i i--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="page-hero" data-theme="dark" aria-labelledby="page-title">
+    <div class="page-hero-3d" data-scene="screens" data-items="img/clone-heygen.jpg,img/real.jpg,ad-maya-ugc,studio-alexis"></div>
+    <div class="wrap">
+      <h1 class="display" id="page-title" data-reveal>I cloned myself. <span class="serif">I can clone you.</span></h1>
+      <p class="lede" data-reveal>My AI clone hosts my long YouTube videos. Send me a few minutes of video and a voice sample, and your clone can record your scripts while you do something else.</p>
+      <div class="btn-row" data-reveal>
+        <a class="btn btn--hire btn--lg" href="https://www.upwork.com/freelancers/similiealexis" target="_blank" rel="noopener">Hire me on Upwork <svg class="i i--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a class="btn btn--ghost btn--lg" href="#sample">Watch the sample</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="pair-title">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <h2 class="h2" id="pair-title">Real me, and my clone</h2>
+        <p class="lede">One photo is me. The other is the AI clone that hosts my videos.</p>
+      </div>
+      <div class="pair" data-stagger>
+        <figure class="pair-item" data-reveal>
+          <img src="../assets/img/real.jpg" alt="Alexis, photographed in real life" width="600" height="800" loading="lazy">
+          <figcaption><span class="chip">Real</span> Alexis</figcaption>
+        </figure>
+        <figure class="pair-item" data-reveal>
+          <video class="clone-loop" muted loop playsinline preload="none" poster="../assets/img/clone-heygen.jpg" data-src="../assets/video/clone-heygen.mp4" width="900" height="1200" aria-label="Alexis's AI clone talking, silent loop"></video>
+          <figcaption><span class="chip chip--green">AI</span> The clone</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark" id="sample" data-theme="dark" aria-labelledby="sample-title">
+    <div class="wrap split">
+      <div class="stack" data-reveal>
+        <h2 class="h2" id="sample-title">A full YouTube video, hosted by the clone</h2>
+        <p class="lede">The host on screen is the AI clone, speaking my script in my voice. Press play to watch. Nothing loads from YouTube until you click.</p>
+      </div>
+      <figure class="vcard" data-reveal>
+        <div class="media ar-169">
+          <button class="embed" type="button" data-embed="https://www.youtube-nocookie.com/embed/VBJOXz1C9UE?autoplay=1" data-title="Long-form video hosted by my AI clone">
+            <img src="../assets/posters/yt-longform.jpg" alt="Play the long-form YouTube video hosted by my AI clone" width="1280" height="720" loading="lazy">
+            <span class="disc"><svg class="i i--fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+          </button>
+        </div>
+        <figcaption class="vcard-body"><span class="vcard-title">Long-form sample on YouTube</span><span class="vcard-text">AI clone as host, my voice, my script.</span><span class="vcard-meta"><span class="chip">16:9</span><span class="chip">Click to load</span></span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="maya-title">
+    <div class="wrap split">
+      <figure class="vcard vcard--boxed maya" data-preview data-title="Maya, an AI creator for a brand" data-reveal>
+        <div class="media ar-916"><span class="vcard-tag">AI creator</span><video muted loop playsinline preload="none" poster="../assets/posters/ad-maya-ugc.jpg" data-src="../assets/video/ad-maya-ugc.mp4" width="720" height="1280" aria-label="Maya, an AI creator I built, in a UGC ad"></video></div>
+        <figcaption class="vcard-body"><span class="vcard-title">Maya, a face for a brand</span><span class="vcard-text">An AI creator I built, shown here in a UGC ad.</span><span class="vcard-meta"><span class="chip">9:16</span><span class="chip">0:51</span><span class="chip chip--green">With sound</span></span></figcaption>
+      </figure>
+      <div class="stack" data-reveal>
+        <h2 class="h2" id="maya-title">No face for your brand? <span class="serif">Build one.</span></h2>
+        <p class="lede">The same method works for a brand with no spokesperson. I design a character once, then keep the face consistent across every video.</p>
+        <ul class="ticks" role="list">
+          <li>A character made for your brand and audience</li>
+          <li>The same face in every ad, post and video</li>
+          <li>A voice that fits</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0" aria-labelledby="steps-title">
+    <div class="wrap">
+      <div class="head" data-reveal><h2 class="h2" id="steps-title">How your clone gets made</h2><p class="lede">Four steps. You approve a test clip before anything else is recorded.</p></div>
+      <ol class="steps steps--four" role="list" data-stagger>
+        <li class="step" data-reveal><span class="step-n" aria-hidden="true"></span><h3 class="h3">You send the material</h3><p>A few minutes of video and a voice sample.</p></li>
+        <li class="step" data-reveal><span class="step-n" aria-hidden="true"></span><h3 class="h3">I build the clone</h3><p>I build the clone and the voice.</p></li>
+        <li class="step" data-reveal><span class="step-n" aria-hidden="true"></span><h3 class="h3">You approve a test</h3><p>You watch a test clip and approve it.</p></li>
+        <li class="step" data-reveal><span class="step-n" aria-hidden="true"></span><h3 class="h3">The clone records</h3><p>Your clone records your scripts.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--card" aria-labelledby="send-title">
+    <div class="wrap split">
+      <div class="stack" data-reveal>
+        <h2 class="h2" id="send-title">What I need from you</h2>
+        <p class="lede">Two things to start. I handle the rest.</p>
+      </div>
+      <ul class="ticks" role="list" data-reveal>
+        <li>A few minutes of video of you talking to the camera</li>
+        <li>A voice sample, recorded clearly</li>
+        <li>Your scripts, once the test clip is approved</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--dark cta-band" data-theme="dark" aria-labelledby="cta-title">
+    <div class="cta-glow" aria-hidden="true"></div>
+    <div class="wrap" style="position:relative">
+      <h2 class="h2" id="cta-title" data-reveal>Want a clone <span class="serif">of your own?</span></h2>
+      <p class="lede" data-reveal>Message me on Upwork and tell me what you would have it say.</p>
+      <div class="btn-row" data-reveal>
+        <a class="btn btn--hire btn--lg" href="https://www.upwork.com/freelancers/similiealexis" target="_blank" rel="noopener">Hire me on Upwork <svg class="i i--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><a class="next" href="../automations/"><span><span class="next-label">Next</span><br><span class="next-title">Automations</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</main>
+
+<footer class="footer" data-theme="dark">
+  <div class="wrap">
+    <div class="footer-row">
+      <a class="nav-logo" href="../">Alexis</a>
+      <p class="footer-note">AI video, AI clones, automations and websites. Based in Romania, working worldwide.</p>
+      <a class="btn btn--hire" href="https://www.upwork.com/freelancers/similiealexis" target="_blank" rel="noopener">Hire me on Upwork <svg class="i i--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){var v=document.querySelector('.clone-loop');if(!v)return;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+new IntersectionObserver(function(es){es.forEach(function(e){
+if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(function(){});}else if(!v.paused)v.pause();});},{threshold:.35}).observe(v);})();
+</script>
+</body>
+</html>

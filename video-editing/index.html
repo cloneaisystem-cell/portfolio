@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video editing with Claude Code · Alexis</title>
+  <meta name="description" content="Talking-head video editing: a Claude Code and Remotion pipeline that cuts retakes, adds captions, b-roll and clean sound.">
+  <meta name="theme-color" content="#0E0E0D">
+  <link rel="preload" href="../assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230E0E0D'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%231FA855'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../css/site.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="../js/site.js"></script>
+  <style>
+    .pipe .step { min-height: 0; }
+    .pipe .step h3 { padding-top: 12px; }
+    .for { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 22px); }
+    .for .card { display: grid; gap: 10px; align-content: start; }
+    .for .card p { color: var(--muted); text-wrap: pretty; }
+    .viz { height: 84px; border-radius: var(--r-sm); background: var(--bg); border: 1px solid var(--line); display: grid; place-items: center; overflow: hidden; }
+    .viz svg { width: 100%; height: 100%; }
+    .viz .l { stroke: #B9B8B1; fill: none; stroke-width: 1.5; stroke-linecap: round; }
+    .viz .g { fill: var(--green); }
+    .viz .d { fill: #D7D6CF; }
+    .viz .k { fill: var(--ink); }
+    .viz .gs { stroke: var(--green); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .tgrid { --min: 200px; }
+    .big-rec { display: grid; gap: clamp(28px, 3.4vw, 48px); }
+    .rec-flow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
+    @media (max-width: 900px) { .rec-flow { grid-template-columns: 1fr; } .for { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <nav class="nav-bar" aria-label="Main">
+    <a class="nav-logo" href="../">Alexis</a>
+    <div class="nav-links" id="nav-links">
+      <a href="../ai-video-ads/">AI ads</a>
+      <a href="../ai-clone/">AI clone</a>
+      <a href="../automations/">Automations</a>
+      <a href="../video-editing/">Video editing</a>
+      <a href="../websites/">Websites</a>
+      <a href="../games-apps/">Apps and games</a>
+      <a href="../about/">About</a>
+    </div>
+    <a class="btn btn--hire" href="https://www.upwork.com/freelancers/similiealexis" target="_blank" rel="noopener"><span>Hire me<span class="long"> on Upwork</span></span> <svg class="i i--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="page-hero" data-theme="dark" aria-labelledby="page-title">
+    <div class="page-hero-3d" data-scene="screens" data-items="studio-alexis,studio-sites,posters/th-make-it-better.jpg,posters/th-karpathy.jpg"></div>
+    <div class="wrap">
+      <h1 class="display" id="page-title" data-reveal>Talking-head videos, <span class="serif">edited by a pipeline I built.</span></h1>
+      <p class="lede" data-reveal>Send raw takes. I run them through a Claude Code and Remotion edit system and send back a finished video with captions, b-roll and clean sound.</p>
+      <div class="btn-row" data-reveal>
+        <a class="btn btn--hire btn--lg" href="https://www.upwork.com/freelancers/similiealexis" target="_blank" rel="noopener">Hire me on Upwork <svg class="i i--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a class="btn btn--ghost btn--lg" href="#pipeline">See the pipeline</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pipeline" aria-labelledby="pipe-title">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <h2 class="h2" id="pipe-title">Six steps from raw takes <span class="serif">to a finished video.</span></h2>
+        <p class="lede">Every step is code, so every video goes through the same checks.</p>
+      </div>
+      <ol class="steps pipe" role="list" data-stagger>
+        <li class="step" data-reveal><span class="step-n" aria-hidden="true"></span><div class="viz" aria-hidden="true"><svg viewBox="0 0 240 84" preserveAspectRatio="xMidYMid meet"><rect class="d" x="38" y="26" width="48" height="32" rx="6"/><rect class="d" x="96" y="26" width="48" height="32" rx="6"/><rect class="d" x="154" y="26" width="48" height="32" rx="6"/><path class="l" d="M54 42h16M112 42h16M170 42h16"/></svg></div><h3 class="h3">Raw takes in</h3><p>You send the footage as you shot it, retakes and pauses included.</p></li>
+        <li class="step" data-reveal><span class="step-n" aria-hidden="true"></span><div class="viz" aria-hidden="true"><svg viewBox="0 0 240 84" preserveAspectRatio="xMidYMid meet"><rect class="g" x="30" y="30" width="44" height="24" rx="5"/><rect class="d" x="82" y="30" width="30" height="24" rx="5"/><path class="l" d="M86 34l22 16M108 34L86 50"/><rect class="g" x="120" y="30" width="44" height="24" rx="5"/><rect class="g" x="172" y="30" width="38" height="24" rx="5"/></svg></div><h3 class="h3">Retakes and pauses cut</h3><p>The cut keeps the last good take of every line.</p></li>
+        <li class="step" data-reveal><span class="step-n" aria-hidden="true"></span><div class="viz" aria-hidden="true"><svg viewBox="0 0 240 84" preserveAspectRatio="xMidYMid meet"><rect class="d" x="42" y="12" width="156" height="42" rx="6"/><rect class="k" x="70" y="62" width="34" height="12" rx="4"/><rect class="g" x="108" y="62" width="30" height="12" rx="4"/><rect class="k" x="142" y="62" width="28" height="12" rx="4"/></svg></div><h3 class="h3">Captions</h3><p>Word-by-word captions, timed to your voice.</p></li>
+        <li class="step" data-reveal><span class="step-n" aria-hidden="true"></span><div class="viz" aria-hidden="true"><svg viewBox="0 0 240 84" preserveAspectRatio="xMidYMid meet"><rect class="d" x="24" y="22" width="192" height="14" rx="4"/><rect class="d" x="24" y="42" width="56" height="14" rx="4"/><rect class="g" x="86" y="42" width="60" height="14" rx="4"/><path class="l" d="M116 14v52"/></svg></div><h3 class="h3">B-roll and motion graphics</h3><p>Cutaways and animated graphics go in where the script needs them.</p></li>
+        <li class="step" data-reveal><span class="step-n" aria-hidden="true"></span><div class="viz" aria-hidden="true"><svg viewBox="0 0 240 84" preserveAspectRatio="xMidYMid meet"><path class="gs" d="M30 42h0M42 36v12M54 28v28M66 20v44M78 30v24M90 34v16M102 24v36M114 16v52M126 26v32M138 34v16M150 22v40M162 30v24M174 36v12M186 40v4"/></svg></div><h3 class="h3">Sound and loudness</h3><p>Voice cleaned, levels set for the platform you post on.</p></li>
+        <li class="step" data-reveal><span class="step-n" aria-hidden="true"></span><div class="viz" aria-hidden="true"><svg viewBox="0 0 240 84" preserveAspectRatio="xMidYMid meet"><rect class="d" x="78" y="16" width="84" height="52" rx="8"/><path class="gs" d="M104 42l10 10 22-22"/></svg></div><h3 class="h3">QA</h3><p>A final check before the file reaches you.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="th-title">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <h2 class="h2" id="th-title">Talking-head videos <span class="serif">I made and posted.</span></h2>
+        <p class="lede">Five reels from my own channel, each under 30 seconds. Click one to hear it.</p>
+      </div>
+      <div class="vgrid vgrid--portrait tgrid" data-stagger>
+        <figure class="vcard" data-preview data-title="Make it better" data-reveal>
+          <div class="media ar-916"><video muted loop playsinline preload="none" poster="../assets/posters/th-make-it-better.jpg" data-src="../assets/video/th-make-it-better.mp4" width="720" height="1280" aria-label="Talking-head reel: Make it better"></video></div>
+          <figcaption class="vcard-body"><span class="vcard-title">Make it better</span><span class="vcard-meta"><span class="chip chip--green">Posted</span><span class="chip">9:16</span></span></figcaption>
+        </figure>
+        <figure class="vcard" data-preview data-title="Unslop" data-reveal>
+          <div class="media ar-916"><video muted loop playsinline preload="none" poster="../assets/posters/th-unslop.jpg" data-src="../assets/video/th-unslop.mp4" width="720" height="1280" aria-label="Talking-head reel: Unslop"></video></div>
+          <figcaption class="vcard-body"><span class="vcard-title">Unslop</span><span class="vcard-meta"><span class="chip chip--green">Posted</span><span class="chip">9:16</span></span></figcaption>
+        </figure>
+        <figure class="vcard" data-preview data-title="SkillSpector" data-reveal>
+          <div class="media ar-916"><video muted loop playsinline preload="none" poster="../assets/posters/th-skillspector.jpg" data-src="../assets/video/th-skillspector.mp4" width="720" height="1280" aria-label="Talking-head reel: SkillSpector"></video></div>
+          <figcaption class="vcard-body"><span class="vcard-title">SkillSpector</span><span class="vcard-meta"><span class="chip chip--green">Posted</span><span class="chip">9:16</span></span></figcaption>
+        </figure>
+        <figure class="vcard" data-preview data-title="Karpathy guidelines" data-reveal>
+          <div class="media ar-916"><video muted loop playsinline preload="none" poster="../assets/posters/th-karpathy.jpg" data-src="../assets/video/th-karpathy.mp4" width="720" height="1280" aria-label="Talking-head reel: Karpathy guidelines"></video></div>
+          <figcaption class="vcard-body"><span class="vcard-title">Karpathy guidelines</span><span class="vcard-meta"><span class="chip chip--green">Posted</span><span class="chip">9:16</span></span></figcaption>
+        </figure>
+        <figure class="vcard" data-preview data-title="Motion is locked" data-reveal>
+          <div class="media ar-916"><video muted loop playsinline preload="none" poster="../assets/posters/th-motion-locked.jpg" data-src="../assets/video/th-motion-locked.mp4" width="720" height="1280" aria-label="Talking-head reel: Motion is locked"></video></div>
+          <figcaption class="vcard-body"><span class="vcard-title">Motion is locked</span><span class="vcard-meta"><span class="chip chip--green">Posted</span><span class="chip">9:16</span></span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark" data-theme="dark" aria-labelledby="rec-title">
+    <div class="wrap big-rec">
+      <div class="head" data-reveal>
+        <h2 class="h2" id="rec-title">The edit <span class="serif">runs itself.</span></h2>
+        <p class="lede">This is an automation: Claude Code reads the raw takes, writes the edit as code and renders it. I review and approve.</p>
+      </div>
+      <div class="rec-flow" data-stagger>
+        <figure data-silent class="vcard" data-preview data-title="The timeline Claude Code wrote" data-reveal>
+          <div class="media ar-169"><video muted loop playsinline preload="none" poster="../assets/posters/studio-sites.jpg" data-src="../assets/video/studio-sites.mp4" width="1280" height="720" aria-label="The timeline Claude Code wrote, with website b-roll placed over a talking-head clip"></video></div>
+          <figcaption class="vcard-body"><span class="vcard-title">The timeline Claude Code wrote</span><span class="vcard-text">Each block is a clip, a caption or a piece of b-roll, placed by code from the raw takes.</span></figcaption>
+        </figure>
+        <figure data-silent class="vcard" data-preview data-title="The preview of the edit" data-reveal>
+          <div class="media ar-169"><video muted loop playsinline preload="none" poster="../assets/posters/studio-alexis.jpg" data-src="../assets/video/studio-alexis.mp4" width="1280" height="720" aria-label="The preview of the edit, with a title and live captions over a talking-head clip"></video></div>
+          <figcaption class="vcard-body"><span class="vcard-title">The preview</span><span class="vcard-text">What the viewer sees: title, live captions and the cut.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="sample-title">
+    <div class="wrap split">
+      <div class="stack" data-reveal>
+        <h2 class="h2" id="sample-title">The sample is <span class="serif">my own intro.</span></h2>
+        <p class="lede">The video on my Upwork profile went through this pipeline. Watch it and judge the cut, the captions and the sound.</p>
+        <ul class="ticks" role="list">
+          <li>Talking head, b-roll and motion graphics in one edit</li>
+          <li>Captions timed to the words</li>
+          <li>Built with Claude Code and Remotion</li>
+        </ul>
+      </div>
+      <figure class="vcard vcard--boxed vcard--low" data-title="my intro" data-reveal>
+        <div class="media ar-169">
+          <video playsinline preload="none" poster="../assets/posters/intro.jpg" data-src="../assets/video/intro.mp4" width="1920" height="1080" aria-label="Alexis's Upwork intro video, in English, with captions"></video>
+        </div>
+        <figcaption class="vcard-body"><span class="vcard-title">Upwork intro</span><span class="vcard-text">Edited with the same pipeline.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0" aria-labelledby="for-title">
+    <div class="wrap">
+      <div class="head" data-reveal><h2 class="h2" id="for-title">Who it is for</h2><p class="lede">People who talk to a camera and would rather not edit.</p></div>
+      <div class="for" data-stagger>
+        <div class="card" data-reveal><h3 class="h3">Talking-head creators</h3><p>You record, I cut, caption and finish.</p></div>
+        <div class="card" data-reveal><h3 class="h3">Founders</h3><p>Your explainers and updates, edited without pulling you into a timeline.</p></div>
+        <div class="card" data-reveal><h3 class="h3">Course makers</h3><p>Lesson after lesson, edited the same way every time.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark cta-band" data-theme="dark" aria-labelledby="cta-title">
+    <div class="cta-glow" aria-hidden="true"></div>
+    <div class="wrap" style="position:relative">
+      <h2 class="h2" id="cta-title" data-reveal>Send the raw takes, <span class="serif">get the finished cut.</span></h2>
+      <p class="lede" data-reveal>Open my Upwork profile and tell me what you shoot and where you post it.</p>
+      <div class="btn-row" data-reveal><a class="btn btn--hire btn--lg" href="https://www.upwork.com/freelancers/similiealexis" target="_blank" rel="noopener">Hire me on Upwork <svg class="i i--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+    </div>
+  </section>
+
+  <div class="wrap"><a class="next" href="../websites/"><span><span class="next-label">Next</span><br><span class="next-title">Websites</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</main>
+
+<footer class="footer" data-theme="dark">
+  <div class="wrap">
+    <div class="footer-row">
+      <a class="nav-logo" href="../">Alexis</a>
+      <p class="footer-note">AI video, AI clones, automations and websites. Based in Romania, working worldwide.</p>
+      <a class="btn btn--hire" href="https://www.upwork.com/freelancers/similiealexis" target="_blank" rel="noopener">Hire me on Upwork <svg class="i i--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
